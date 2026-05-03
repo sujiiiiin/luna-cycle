@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { format, addDays } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import styles from './LogForm.module.css'
+import DatePicker from './DatePicker'
 
 const FLOW_OPTIONS = [
   { value: 'spotting', label: '点滴', emoji: '💧' },
@@ -38,6 +39,7 @@ export default function LogForm({ selectedDate, existingCycle, onSave, onDelete,
   const [endDate, setEndDate] = useState(
     existingCycle?.endDate || format(addDays(selectedDate, 4), 'yyyy-MM-dd')
   )
+  const [showDatePicker, setShowDatePicker] = useState(false)
 
   const toggleSymptom = (val) => {
     setSymptoms(prev =>
@@ -77,15 +79,12 @@ export default function LogForm({ selectedDate, existingCycle, onSave, onDelete,
         <div className={styles.scrollArea}>
           {/* End Date */}
           <Section label="月经结束日期">
-            <div className={styles.dateInput}>
-              <input
-                type="date"
-                value={endDate}
-                min={format(selectedDate, 'yyyy-MM-dd')}
-                onChange={e => setEndDate(e.target.value)}
-                className={styles.dateField}
-              />
-            </div>
+            <button
+              className={styles.dateDisplayBtn}
+              onClick={() => setShowDatePicker(true)}
+            >
+              {format(new Date(endDate), 'M月d日 EEEE', { locale: zhCN })}
+            </button>
           </Section>
 
           {/* Flow */}
@@ -160,6 +159,16 @@ export default function LogForm({ selectedDate, existingCycle, onSave, onDelete,
           </button>
         </div>
       </div>
+
+      {/* Custom Date Picker */}
+      {showDatePicker && (
+        <DatePicker
+          value={endDate}
+          onChange={setEndDate}
+          minDate={format(selectedDate, 'yyyy-MM-dd')}
+          onClose={() => setShowDatePicker(false)}
+        />
+      )}
     </div>
   )
 }

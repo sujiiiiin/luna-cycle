@@ -105,6 +105,25 @@
   border-color: var(--blush);
 }
 
+/* Date display button */
+.dateDisplayBtn {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--sand-light);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.dateDisplayBtn:hover {
+  border-color: var(--blush);
+  background: var(--sand);
+}
+
 /* Chips */
 .chipRow {
   display: flex;
