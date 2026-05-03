@@ -1,0 +1,216 @@
+.container {
+  padding: 0 0 120px;
+  min-height: 100dvh;
+  animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.header {
+  position: relative;
+  padding: 60px 24px 28px;
+  padding-top: calc(60px + var(--safe-top));
+  background: linear-gradient(160deg, var(--sand-light) 0%, var(--cream) 100%);
+  overflow: hidden;
+}
+
+.moonDecor {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  opacity: 0.25;
+  transform: scale(2.5);
+}
+
+.headerContent {
+  position: relative;
+  z-index: 1;
+}
+
+.appName {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--rose-deep);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.nextPeriodBadge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--rose-deep);
+  background: rgba(212, 130, 106, 0.15);
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* Month Nav */
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+
+.monthTitle {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.navBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  background: var(--sand-light);
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+.navBtn:hover {
+  background: var(--blush);
+  color: var(--rose-deep);
+}
+
+/* Weekdays */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  padding: 6px 0;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  padding: 0 8px;
+}
+
+.day {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: background 0.15s, transform 0.1s;
+  background: transparent;
+}
+
+.day:active {
+  transform: scale(0.92);
+}
+
+.dayNum {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.phaseEmoji {
+  font-size: 0.5rem;
+  line-height: 1;
+}
+
+.outOfMonth .dayNum {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+/* Phase styles */
+.phase_period {
+  background: rgba(200, 84, 74, 0.18);
+}
+.phase_period .dayNum { color: var(--phase-period); font-weight: 500; }
+
+.phase_follicular {
+  background: rgba(232, 168, 124, 0.18);
+}
+.phase_follicular .dayNum { color: #C47A40; font-weight: 400; }
+
+.phase_ovulation {
+  background: rgba(123, 175, 137, 0.18);
+}
+.phase_ovulation .dayNum { color: #4A8A5A; font-weight: 400; }
+
+.phase_luteal {
+  background: rgba(139, 123, 175, 0.18);
+}
+.phase_luteal .dayNum { color: #6A5A9A; font-weight: 400; }
+
+/* Predicted = lighter, dashed feel */
+.predicted {
+  opacity: 0.6;
+}
+
+/* Today */
+.today {
+  box-shadow: 0 0 0 2px var(--rose);
+}
+
+.todayDot {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 20px 20px 0;
+  justify-content: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}

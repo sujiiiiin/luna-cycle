@@ -1,0 +1,109 @@
+:root {
+  /* Warm neutral palette — like candlelight and rose petals */
+  --cream: #FDF6F0;
+  --blush: #F2D4C8;
+  --rose: #D4826A;
+  --rose-deep: #B85F47;
+  --mocha: #5C3D2E;
+  --sand: #E8D5C4;
+  --sand-light: #F5EDE4;
+  --text-primary: #3D2314;
+  --text-secondary: #7A5540;
+  --text-muted: #B08070;
+  --white: #FFFFFF;
+
+  /* Cycle phase colors */
+  --phase-period: #C8544A;
+  --phase-follicular: #E8A87C;
+  --phase-ovulation: #7BAF89;
+  --phase-luteal: #8B7BAF;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+
+  /* Spacing */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blush);
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.05); opacity: 0.85; }
+}
+
+.animate-fadeIn  { animation: fadeIn  0.4s ease both; }
+.animate-scaleIn { animation: scaleIn 0.3s ease both; }
+.animate-slideUp { animation: slideUp 0.5s ease both; }
